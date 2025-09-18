@@ -1,0 +1,412 @@
+/* src/styles/themes.css */
+
+/* --- Theme 1: Doge of Wall Street --- */
+.theme-gondola {
+  --background-blue: #0d1b2a;
+  --paper-color: #f9f4e8;
+  --ink-blue: #1b263b;
+  --accent-red: #d81b60;
+  --muted-color: #778da9;
+  /* NEW: Accent color for point pop flash */
+  --accent-pop-color: var(--accent-red);
+
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-blue);
+  background-image: repeating-linear-gradient(
+    90deg, transparent, transparent 20px,
+    rgba(120, 140, 170, 0.1) 20px, rgba(120, 140, 170, 0.1) 21px
+  );
+}
+/* --- Theme 1: Doge of Wall Street --- */
+.theme-gondola .list-container {
+  background-color: var(--paper-color);
+  border: 1px solid black;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  border-radius: 16px; /* keep rounded gondola corners */
+}
+/* Footer divider + control styles live on the footer now */
+.theme-gondola .paper-footer {
+  border-top: none; /* No divider for Gondola */
+  background-color: rgba(255, 0, 0, 0.1); /* Red tint for Gondola */
+}
+
+.theme-ratfic .paper-footer {
+  border-top: 1px solid #4a5568; /* Full-width divider for Ratfic */
+  background-color: rgba(246, 224, 94, 0.1); /* Yellow tint for Ratfic */
+}
+.theme-gondola .paper-footer select { background-color: #fff; color: #333; border: 1px solid #ccc; }
+
+/* --- Theme 2: Ratfic --- */
+.theme-ratfic .list-container {
+  background-color: var(--paper-color);
+  border: 1px solid var(--muted-color);
+  box-shadow: 0 0 25px rgba(246, 224, 94, 0.3);
+  border-radius: 0; /* ratfic stays square */
+}
+/* Footer divider + control styles */
+.theme-ratfic .paper-footer {
+  border-top: 1px solid #4a5568;
+  background-color: rgba(246, 223, 94, 0); /* No tint for Ratfic */
+}
+.theme-ratfic .paper-footer select { background-color: #4a5568; color: #e2e8f0; border: 1px solid var(--muted-color); }
+.theme-gondola h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  background-color: var(--accent-red);
+  color: var(--paper-color);
+}
+.theme-gondola .items-container { padding: 1.5rem 3rem 2.5rem 3rem; }
+.theme-gondola .todo-item { border-bottom: 1px solid rgba(27, 38, 59, 0.15); }
+.theme-gondola input[type="checkbox"] { border: 2px solid var(--muted-color); }
+.theme-gondola input[type="checkbox"]:checked {
+  border-color: var(--accent-red);
+  background-color: var(--accent-red);
+}
+.theme-gondola input[type="checkbox"]:checked::after { border-color: var(--paper-color); }
+.theme-gondola label { color: var(--ink-blue); }
+.theme-gondola label.completed {
+  text-decoration-color: var(--accent-red);
+  color: var(--muted-color);
+}
+.theme-gondola .theme-switcher-container { border-top: none; /* Removed the divider */ }
+.theme-gondola .theme-switcher-container select {
+    background-color: #fff; color: #333; border: 1px solid #ccc;
+}
+
+/* Point value styles for Gondola */
+.theme-gondola .point-value {
+    color: var(--accent-red);
+    font-family: 'Roboto Mono', monospace;
+}
+
+/* Header styles for Gondola theme */
+.theme-gondola .header {
+  background-color: var(--paper-color);
+  border-bottom: 2px solid var(--accent-red);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.theme-gondola .user-name {
+  color: var(--ink-blue);
+}
+.theme-gondola .score-display {
+  color: var(--accent-red);
+}
+.theme-gondola .options-button {
+  color: var(--accent-red);
+}
+.theme-gondola .options-button:hover {
+  background-color: rgba(216, 27, 96, 0.1);
+  color: var(--accent-red);
+}
+.theme-gondola .options-menu {
+  background-color: var(--paper-color);
+  border-color: var(--accent-red);
+}
+.theme-gondola .menu-item {
+  color: var(--ink-blue);
+  background-color: transparent;
+}
+.theme-gondola .menu-item:hover {
+  background-color: rgba(216, 27, 96, 0.1);
+  color: var(--accent-red);
+}
+.theme-gondola .menu-header {
+  color: var(--muted-color);
+  background-color: rgba(216, 27, 96, 0.05);
+  border-bottom-color: var(--accent-red);
+}
+
+.theme-gondola .options-button::before {
+    background-color: #000; /* Black lines for hamburger in Gondola */
+    box-shadow: 
+        0 4px 0 #000,  /* Middle line black */
+        0 8px 0 #000;  /* Bottom line black */
+}
+
+/* --- Theme 2: Ratfic --- */
+.theme-ratfic {
+  --background-color: #1a202c;
+  --paper-color: #2d3748;
+  --ink-color: #e2e8f0;
+  --accent-yellow: #f6e05e;
+  --muted-color: #718096;
+  /* NEW: Accent color for point pop flash */
+  --accent-pop-color: var(--accent-yellow);
+
+  font-family: 'Roboto Mono', monospace;
+  background-color: var(--background-color);
+  background-image: 
+    linear-gradient(rgba(113, 128, 150, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113, 128, 150, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.theme-ratfic .list-container {
+  background-color: var(--paper-color);
+  border: 1px solid var(--muted-color);
+  box-shadow: 0 0 25px rgba(246, 224, 94, 0.1);
+}
+.theme-ratfic h1 {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 700;
+  background-color: transparent;
+  color: var(--accent-yellow);
+  border-bottom: 1px solid var(--muted-color);
+}
+.theme-ratfic .items-container { padding: 1.5rem 3rem 2.5rem 3rem; }
+.theme-ratfic .todo-item { border-bottom: 1px solid #4a5568; }
+.theme-ratfic input[type="checkbox"] { border: 2px solid var(--muted-color); }
+.theme-ratfic input[type="checkbox"]:checked {
+  border-color: var(--accent-yellow);
+  background-color: var(--accent-yellow);
+}
+.theme-ratfic input[type="checkbox"]:checked::after { border-color: var(--background-color); }
+.theme-ratfic label { color: var(--ink-color); }
+.theme-ratfic label.completed {
+  text-decoration-color: var(--accent-yellow);
+  color: var(--muted-color);
+}
+.theme-ratfic .theme-switcher-container { border-top: none; /* Removed the divider */ }
+.theme-ratfic .theme-switcher-container select {
+    background-color: #4a5568; color: #e2e8f0; border: 1px solid var(--muted-color);
+}
+
+/* Point value styles for Ratfic */
+.theme-ratfic .point-value {
+    color: var(--accent-yellow);
+    font-family: 'Roboto Mono', monospace;
+}
+
+/* Header styles for Ratfic theme */
+.theme-ratfic .header {
+  background-color: var(--paper-color);
+  border-bottom: 1px solid var(--muted-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.theme-ratfic .user-name {
+  color: var(--ink-color);
+}
+.theme-ratfic .score-display {
+  color: var(--accent-yellow);
+}
+.theme-ratfic .options-button {
+  color: var(--accent-yellow);
+}
+.theme-ratfic .options-button:hover {
+  background-color: rgba(246, 224, 94, 0.1);
+  color: var(--accent-yellow);
+}
+.theme-ratfic .options-menu {
+  background-color: var(--paper-color);
+  border-color: var(--accent-yellow);
+}
+.theme-ratfic .menu-item {
+  color: var(--accent-yellow);
+  background-color: transparent;
+}
+.theme-ratfic .menu-item:hover {
+  background-color: rgba(246, 224, 94, 0.2);
+  color: #f7dc6f;
+}
+.theme-ratfic .menu-header {
+  color: var(--accent-yellow);
+  background-color: rgba(246, 224, 94, 0.05);
+}
+
+/* New Task Button */
+.theme-gondola .new-task-button {
+    background-color: var(--accent-red);
+    color: var(--paper-color);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700; /* Increased from 500 for bolder, less subtle text */
+    font-family: inherit;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.theme-gondola .new-task-button:hover {
+    background-color: #b0004c;
+}
+
+.theme-ratfic .new-task-button {
+    background-color: var(--accent-yellow);
+    color: var(--background-color);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.theme-ratfic .new-task-button:hover {
+    background-color: #f0c849;
+}
+
+/* Modal Styles */
+.theme-gondola .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.theme-gondola .modal {
+    background-color: var(--paper-color);
+    color: var(--ink-blue);
+    border: 2px solid var(--accent-red);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+}
+
+.theme-gondola .modal h2 {
+    color: var(--accent-red);
+    margin-bottom: 1rem;
+}
+
+.theme-gondola .field-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--ink-blue);
+}
+
+.theme-gondola .field-group input,
+.theme-gondola .field-group select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--muted-color);
+    border-radius: 4px;
+    background-color: #fff;
+    color: var(--ink-blue);
+    box-sizing: border-box;
+}
+
+.theme-gondola .advice {
+    font-size: 0.875rem;
+    color: var(--muted-color);
+    margin: 0.5rem 0 1.5rem 0;
+    line-height: 1.4;
+}
+
+.theme-gondola .modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.theme-gondola .cancel-button {
+    background-color: transparent;
+    color: var(--muted-color);
+    border: 1px solid var(--muted-color);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-gondola .cancel-button:hover {
+    background-color: rgba(119, 141, 169, 0.1);
+}
+
+.theme-gondola .submit-button {
+    background-color: var(--accent-red);
+    color: var(--paper-color);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.theme-gondola .submit-button:hover {
+    background-color: #b0004c;
+}
+
+.theme-ratfic .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.theme-ratfic .modal {
+    background-color: var(--paper-color);
+    color: var(--ink-color);
+    border: 1px solid var(--muted-color);
+    box-shadow: 0 0 25px rgba(246, 224, 94, 0.2);
+    border-radius: 0;
+}
+
+.theme-ratfic .modal h2 {
+    color: var(--accent-yellow);
+    margin-bottom: 1rem;
+}
+
+.theme-ratfic .field-group label {
+    color: var(--ink-color);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.theme-ratfic .field-group input,
+.theme-ratfic .field-group select {
+    background-color: #4a5568;
+    color: var(--ink-color);
+    border: 1px solid var(--muted-color);
+    border-radius: 4px;
+    padding: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.theme-ratfic .advice {
+    color: #a0aec0; /* Lightened grey for Ratfic */
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin: 0.5rem 0 1.5rem 0;
+}
+
+.theme-ratfic .modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.theme-ratfic .cancel-button {
+    background-color: transparent;
+    color: var(--muted-color);
+    border: 1px solid var(--muted-color);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-ratfic .cancel-button:hover {
+    background-color: rgba(113, 128, 150, 0.2);
+}
+
+.theme-ratfic .submit-button {
+    background-color: var(--accent-yellow);
+    color: var(--background-color);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.theme-ratfic .submit-button:hover {
+    background-color: #f0c849;
+}
+
+/* NEW: Global override for point pop animation color (uses theme vars) */
+.theme-gondola .point-value.boosting {
+    /* Already handled by --accent-pop-color in keyframes */
+}
+
+.theme-ratfic .point-value.boosting {
+    /* Already handled by --accent-pop-color in keyframes */
+}

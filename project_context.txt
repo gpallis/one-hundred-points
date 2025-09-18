@@ -1,0 +1,2096 @@
+================================================================================
+--- File: ./jsconfig.json
+================================================================================
+
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "target": "ESNext",
+    "module": "ESNext",
+    /**
+     * svelte-preprocess cannot figure out whether you have
+     * a value or a type, so tell TypeScript to enforce using
+     * `import type` instead of `import` for Types.
+     */
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    /**
+     * To have warnings / errors of the Svelte compiler at the
+     * correct position, enable source maps by default.
+     */
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    /**
+     * Typecheck JS in `.svelte` and `.js` files by default.
+     * Disable this if you'd like to use dynamic types.
+     */
+    "checkJs": true
+  },
+  /**
+   * Use global.d.ts instead of compilerOptions.types
+   * to avoid limiting type declarations.
+   */
+  "include": ["src/**/*.d.ts", "src/**/*.js", "src/**/*.svelte"]
+}
+
+
+
+================================================================================
+--- File: ./svelte.config.js
+================================================================================
+
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
+
+/** @type {import("@sveltejs/vite-plugin-svelte").SvelteConfig} */
+export default {
+  // Consult https://svelte.dev/docs#compile-time-svelte-preprocess
+  // for more information about preprocessors
+  preprocess: vitePreprocess(),
+}
+
+
+
+================================================================================
+--- File: ./index.html
+================================================================================
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + Svelte</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
+
+
+================================================================================
+--- File: ./vite.config.js
+================================================================================
+
+import { defineConfig } from 'vite';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+import path from 'path';  // Node.js path for alias resolution
+
+export default defineConfig({
+  plugins: [svelte()],
+  resolve: {
+    alias: {
+      $lib: path.resolve('./src/lib')  // FIXED: $lib = src/lib/ (absolute, resolves from project root)
+    }
+  }
+});
+
+
+================================================================================
+--- File: ./README.md
+================================================================================
+
+# Svelte + Vite
+
+This template should help get you started developing with Svelte in Vite.
+
+## Recommended IDE Setup
+
+[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+
+## Need an official Svelte framework?
+
+Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+
+## Technical considerations
+
+**Why use this over SvelteKit?**
+
+- It brings its own routing solution which might not be preferable for some users.
+- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+
+This template contains as little as possible to get started with Vite + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+
+Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+
+**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+
+Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
+
+**Why include `.vscode/extensions.json`?**
+
+Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
+
+**Why enable `checkJs` in the JS template?**
+
+It is likely that most cases of changing variable types in runtime are likely to be accidental, rather than deliberate. This provides advanced typechecking out of the box. Should you like to take advantage of the dynamically-typed nature of JavaScript, it is trivial to change the configuration.
+
+**Why is HMR not preserving my local component state?**
+
+HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/sveltejs/svelte-hmr/tree/master/packages/svelte-hmr#preservation-of-local-state).
+
+If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
+
+```js
+// store.js
+// An extremely simple external store
+import { writable } from 'svelte/store'
+export default writable(0)
+```
+
+
+
+================================================================================
+--- File: ./.gitignore
+================================================================================
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+
+
+================================================================================
+--- File: ./package.json
+================================================================================
+
+{
+  "name": "one-hundred-points",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^6.1.1",
+    "svelte": "^5.38.1",
+    "vite": "^7.1.2"
+  },
+  "dependencies": {
+    "firebase": "^12.2.1"
+  }
+}
+
+
+
+================================================================================
+--- File: ./src/app.css
+================================================================================
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+.card {
+  padding: 2em;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+
+
+================================================================================
+--- File: ./src/App.svelte
+================================================================================
+
+<!-- src/App.svelte -->
+<script>
+    import './styles/global.css';
+    import './styles/themes.css';
+
+    import TodoList from './components/TodoList.svelte';
+    import Header from './components/Header.svelte';
+    import NewTaskModal from './components/NewTaskModal.svelte';
+    import { onMount } from 'svelte';
+    import { currentUser, loading, signInWithGoogle } from '$lib/auth.js'; // FIXED: Add signInWithGoogle import and use $lib
+    import { initDailyBonusListeners, calculateAndApplyBonus } from '$lib/dailyBonus.js'; // FIXED: $lib
+
+    let activeThemeId = 'gondola';
+    let showModal = false;
+    let error = '';
+
+    $: if (typeof document !== 'undefined') {
+        document.body.className = `theme-${activeThemeId}`;
+    }
+    
+    async function handleSignIn() {
+      console.log('🖱️ Button clicked');
+      const result = await signInWithGoogle(); // Now defined
+      console.log('📤 signInWithGoogle returned:', result);
+      
+      if (result.error) {
+        error = result.error;
+        console.error('UI Error set:', error);
+      } else {
+        console.log('🎉 Signed in as:', result.user?.email);
+      }
+    }
+
+    onMount(async () => {
+      initDailyBonusListeners();
+      if ($currentUser) {
+        await calculateAndApplyBonus($currentUser, 'app-mount');
+      }
+    });
+</script>
+
+
+<svelte:head>
+    <title>To-Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Poppins:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</svelte:head>
+
+<Header bind:activeThemeId={activeThemeId} />
+<main class="main-layout">
+  {#if $loading}
+    <div class="loading">Loading...</div>
+  {:else if !$currentUser}
+    <div class="auth-screen">
+      <h2>Get Started</h2>
+      <p>Sign in with your Google account to access your tasks and points.</p>
+      <button on:click={handleSignIn}>Sign in with Google</button>
+      {#if error}<p class="error">{error}</p>{/if}
+    </div>
+  {:else}
+    <div class="content-wrapper">
+      <div class="list-container">
+        <h1>Ordine del Giorno</h1>
+        <div class="content">
+          <TodoList />
+        </div>
+        <footer class="paper-footer">
+          <button class="new-task-button" on:click={() => (showModal = true)}>New Task</button>
+        </footer>
+      </div>
+    </div>
+  {/if}
+</main>
+
+{#if showModal}
+    <NewTaskModal bind:showModal />
+{/if}
+
+<style>
+    /* These styles are truly constant and define the outermost shell. */
+    .main-layout {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 3rem;
+        padding-top: calc(40px + 3rem); /* Account for fixed header height */
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .content-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    .list-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-height: calc(100vh - 40px - 6rem); /* Account for header height and padding */
+        max-height: calc(100vh - 40px - 6rem);
+        max-width: 650px;
+        padding: 0;
+        overflow: hidden;
+        box-sizing: border-box; /* Include any padding/borders in width */
+        transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .content {
+        flex: 1 1 auto;   /* Take all remaining space between header and footer */
+        min-height: 0;    /* Critical: allow overflow region to shrink in flex layout */
+        overflow: auto;   /* Task list scrolls independently */
+        width: 100%; /* Explicitly fill container */
+        box-sizing: border-box;
+    }
+
+    .paper-footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0.9rem 3rem; /* Adjusted footer height */
+        /* background-color: rgba(var(--paper-color-rgb), 0.1); Removed as it's now theme-specific */
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+        text-align: center;
+        margin: 0;
+        padding: 1.5rem 2rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .new-task-button {
+        width: 100%;
+        max-width: 200px; /* Prevents it from stretching too wide */
+    }
+    
+    .auth-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    .auth-screen button {
+        background: #4285f4; /* Google blue */
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+    
+    .auth-screen button:hover {
+        background: #3367d6;
+    }
+    
+    .error { 
+        color: red; 
+        margin-top: 1rem; 
+    }
+    
+    .loading { 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-size: 1.2rem;
+    }
+</style>
+
+
+================================================================================
+--- File: ./src/main.js
+================================================================================
+
+import { mount } from 'svelte'
+import './app.css'
+import App from './App.svelte'
+
+const app = mount(App, {
+  target: document.getElementById('app'),
+})
+
+export default app
+
+
+
+================================================================================
+--- File: ./src/vite-env.d.ts
+================================================================================
+
+/// <reference types="svelte" />
+/// <reference types="vite/client" />
+
+
+
+================================================================================
+--- File: ./src/stores/historyStore.js
+================================================================================
+
+// src/stores/historyStore.js
+import { writable } from 'svelte/store';
+import { db } from '$lib/firebase.js';  // FIXED: $lib
+import { currentUser } from '$lib/auth.js';  // FIXED: $lib
+import { onSnapshot, doc } from 'firebase/firestore';
+
+export const historyStore = writable({ pointHistory: [], userId: null });
+
+// Listener: Loads pointHistory from user doc on auth change
+let unsubscribe;
+currentUser.subscribe($user => {
+  if (unsubscribe) unsubscribe();
+  if (!$user) {
+    historyStore.set({ pointHistory: [], userId: null });
+    return;
+  }
+  const userRef = doc(db, 'users', $user.uid);
+  unsubscribe = onSnapshot(userRef, snap => {
+    if (snap.exists()) {
+      historyStore.set({
+        pointHistory: snap.data().pointHistory || [],
+        userId: $user.uid
+      });
+    }
+  });
+});
+
+// Stub streak (Phase 3: Derive from consecutive days in pointHistory)
+export const streak = writable(0); // e.g., update: streak.set(calculateStreak(historyStore.pointHistory));
+
+
+================================================================================
+--- File: ./src/stores/todoStore.js
+================================================================================
+
+// src/stores/todoStore.js
+import { writable, derived, get } from 'svelte/store';
+import { collection, onSnapshot, doc, updateDoc, addDoc, serverTimestamp } from 'firebase/firestore';
+import { db } from '$lib/firebase.js';  // FIXED: $lib
+import { currentUser } from '$lib/auth.js';  // FIXED: $lib
+import { dailyBonus, DEV_MODE } from '$lib/dailyBonus.js';  // FIXED: $lib
+
+export const todos = writable([]);
+
+// User score listener (dailyEarned resets, totalScore cumulative)
+export const userScores = writable({ dailyEarned: 0, totalScore: 0, lastProcessedDate: null });
+
+export const dailyScore = derived(userScores, ($scores) => $scores.dailyEarned); // Resets to 0 daily
+export const totalScore = derived(userScores, ($scores) => $scores.totalScore); // Cumulative
+export const potentialCarryover = derived(dailyBonus, ($dailyBonus) => $dailyBonus); // Motivation: " +10 potential"
+
+let unsubscribeUser = null;
+currentUser.subscribe(($user) => {
+  if (unsubscribeUser) unsubscribeUser();
+  if (!$user) {
+    userScores.set({ dailyEarned: 0, totalScore: 0, lastProcessedDate: null });
+    return;
+  }
+
+  const userRef = doc(db, 'users', $user.uid);
+  unsubscribeUser = onSnapshot(userRef, (snap) => {
+    if (snap.exists()) {
+      const data = snap.data();
+      const newLastProcessed = data.lastProcessedDate;
+      userScores.set({
+        dailyEarned: parseInt(data.dailyEarned || '0', 10),
+        totalScore: parseInt(data.totalScore || '0', 10),
+        lastProcessedDate: newLastProcessed
+      });
+
+      // Detect reset (lastProcessed changed) → Reload todos for archive/boost reflection
+      if (DEV_MODE && newLastProcessed && get(userScores).lastProcessedDate !== newLastProcessed) {
+        console.log('🔄 [todoStore] Reset detected—reloading todos');
+        loadTodos($user.uid);
+      }
+    } else {
+      userScores.set({ dailyEarned: 0, totalScore: 0, lastProcessedDate: null });
+    }
+  });
+});
+
+// Todos listener
+let unsubscribeTodos = null;
+function loadTodos(uid) {
+  if (unsubscribeTodos) unsubscribeTodos();
+  if (!uid) {
+    todos.set([]);
+    return;
+  }
+
+  const todosRef = collection(db, `users/${uid}/todos`);
+  unsubscribeTodos = onSnapshot(todosRef, (snap) => {
+    const todoList = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    todos.set(todoList);
+    if (DEV_MODE) console.log('📋 Todos updated:', todoList.length);
+  }, (error) => {
+    console.error('❌ Todo listener error:', error);
+  });
+}
+
+currentUser.subscribe(($user) => loadTodos($user?.uid));
+
+// Export for dailyBonus if needed (but we query directly now)
+export { get as getTodos }; // Optional
+
+export async function addTodo(text, pointValue) {
+  const user = get(currentUser);
+  if (!user) {
+    console.warn('Add todo: No user signed in');
+    return;
+  }
+  const todosRef = collection(db, `users/${user.uid}/todos`);
+  await addDoc(todosRef, {
+    text,
+    point_value: pointValue,
+    completed: false,
+    createdAt: serverTimestamp()
+  });
+  console.log(`➕ Added task "${text}" (${pointValue}pts)`);
+}
+
+
+================================================================================
+--- File: ./src/styles/global.css
+================================================================================
+
+/* src/styles/global.css */
+
+/* --- Foundational Body Styles --- */
+/* These rules apply to the entire page, regardless of the theme. */
+body {
+  margin: 0; /* Removes the default browser margin for consistent layout. */
+  transition: background-color 0.5s ease, color 0.5s ease; /* Smooths the theme change. */
+}
+
+/* --- Svelte/Vite Template Override --- */
+/* This is the critical fix from earlier that prevents the default project
+   template from centering our entire application. */
+#app {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+
+================================================================================
+--- File: ./src/styles/themes.css
+================================================================================
+
+/* src/styles/themes.css */
+
+/* --- Theme 1: Doge of Wall Street --- */
+.theme-gondola {
+  --background-blue: #0d1b2a;
+  --paper-color: #f9f4e8;
+  --ink-blue: #1b263b;
+  --accent-red: #d81b60;
+  --muted-color: #778da9;
+  /* NEW: Accent color for point pop flash */
+  --accent-pop-color: var(--accent-red);
+
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-blue);
+  background-image: repeating-linear-gradient(
+    90deg, transparent, transparent 20px,
+    rgba(120, 140, 170, 0.1) 20px, rgba(120, 140, 170, 0.1) 21px
+  );
+}
+/* --- Theme 1: Doge of Wall Street --- */
+.theme-gondola .list-container {
+  background-color: var(--paper-color);
+  border: 1px solid black;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  border-radius: 16px; /* keep rounded gondola corners */
+}
+/* Footer divider + control styles live on the footer now */
+.theme-gondola .paper-footer {
+  border-top: none; /* No divider for Gondola */
+  background-color: rgba(255, 0, 0, 0.1); /* Red tint for Gondola */
+}
+
+.theme-ratfic .paper-footer {
+  border-top: 1px solid #4a5568; /* Full-width divider for Ratfic */
+  background-color: rgba(246, 224, 94, 0.1); /* Yellow tint for Ratfic */
+}
+.theme-gondola .paper-footer select { background-color: #fff; color: #333; border: 1px solid #ccc; }
+
+/* --- Theme 2: Ratfic --- */
+.theme-ratfic .list-container {
+  background-color: var(--paper-color);
+  border: 1px solid var(--muted-color);
+  box-shadow: 0 0 25px rgba(246, 224, 94, 0.3);
+  border-radius: 0; /* ratfic stays square */
+}
+/* Footer divider + control styles */
+.theme-ratfic .paper-footer {
+  border-top: 1px solid #4a5568;
+  background-color: rgba(246, 223, 94, 0); /* No tint for Ratfic */
+}
+.theme-ratfic .paper-footer select { background-color: #4a5568; color: #e2e8f0; border: 1px solid var(--muted-color); }
+.theme-gondola h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  background-color: var(--accent-red);
+  color: var(--paper-color);
+}
+.theme-gondola .items-container { padding: 1.5rem 3rem 2.5rem 3rem; }
+.theme-gondola .todo-item { border-bottom: 1px solid rgba(27, 38, 59, 0.15); }
+.theme-gondola input[type="checkbox"] { border: 2px solid var(--muted-color); }
+.theme-gondola input[type="checkbox"]:checked {
+  border-color: var(--accent-red);
+  background-color: var(--accent-red);
+}
+.theme-gondola input[type="checkbox"]:checked::after { border-color: var(--paper-color); }
+.theme-gondola label { color: var(--ink-blue); }
+.theme-gondola label.completed {
+  text-decoration-color: var(--accent-red);
+  color: var(--muted-color);
+}
+.theme-gondola .theme-switcher-container { border-top: none; /* Removed the divider */ }
+.theme-gondola .theme-switcher-container select {
+    background-color: #fff; color: #333; border: 1px solid #ccc;
+}
+
+/* Point value styles for Gondola */
+.theme-gondola .point-value {
+    color: var(--accent-red);
+    font-family: 'Roboto Mono', monospace;
+}
+
+/* Header styles for Gondola theme */
+.theme-gondola .header {
+  background-color: var(--paper-color);
+  border-bottom: 2px solid var(--accent-red);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.theme-gondola .user-name {
+  color: var(--ink-blue);
+}
+.theme-gondola .score-display {
+  color: var(--accent-red);
+}
+.theme-gondola .options-button {
+  color: var(--accent-red);
+}
+.theme-gondola .options-button:hover {
+  background-color: rgba(216, 27, 96, 0.1);
+  color: var(--accent-red);
+}
+.theme-gondola .options-menu {
+  background-color: var(--paper-color);
+  border-color: var(--accent-red);
+}
+.theme-gondola .menu-item {
+  color: var(--ink-blue);
+  background-color: transparent;
+}
+.theme-gondola .menu-item:hover {
+  background-color: rgba(216, 27, 96, 0.1);
+  color: var(--accent-red);
+}
+.theme-gondola .menu-header {
+  color: var(--muted-color);
+  background-color: rgba(216, 27, 96, 0.05);
+  border-bottom-color: var(--accent-red);
+}
+
+.theme-gondola .options-button::before {
+    background-color: #000; /* Black lines for hamburger in Gondola */
+    box-shadow: 
+        0 4px 0 #000,  /* Middle line black */
+        0 8px 0 #000;  /* Bottom line black */
+}
+
+/* --- Theme 2: Ratfic --- */
+.theme-ratfic {
+  --background-color: #1a202c;
+  --paper-color: #2d3748;
+  --ink-color: #e2e8f0;
+  --accent-yellow: #f6e05e;
+  --muted-color: #718096;
+  /* NEW: Accent color for point pop flash */
+  --accent-pop-color: var(--accent-yellow);
+
+  font-family: 'Roboto Mono', monospace;
+  background-color: var(--background-color);
+  background-image: 
+    linear-gradient(rgba(113, 128, 150, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113, 128, 150, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.theme-ratfic .list-container {
+  background-color: var(--paper-color);
+  border: 1px solid var(--muted-color);
+  box-shadow: 0 0 25px rgba(246, 224, 94, 0.1);
+}
+.theme-ratfic h1 {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 700;
+  background-color: transparent;
+  color: var(--accent-yellow);
+  border-bottom: 1px solid var(--muted-color);
+}
+.theme-ratfic .items-container { padding: 1.5rem 3rem 2.5rem 3rem; }
+.theme-ratfic .todo-item { border-bottom: 1px solid #4a5568; }
+.theme-ratfic input[type="checkbox"] { border: 2px solid var(--muted-color); }
+.theme-ratfic input[type="checkbox"]:checked {
+  border-color: var(--accent-yellow);
+  background-color: var(--accent-yellow);
+}
+.theme-ratfic input[type="checkbox"]:checked::after { border-color: var(--background-color); }
+.theme-ratfic label { color: var(--ink-color); }
+.theme-ratfic label.completed {
+  text-decoration-color: var(--accent-yellow);
+  color: var(--muted-color);
+}
+.theme-ratfic .theme-switcher-container { border-top: none; /* Removed the divider */ }
+.theme-ratfic .theme-switcher-container select {
+    background-color: #4a5568; color: #e2e8f0; border: 1px solid var(--muted-color);
+}
+
+/* Point value styles for Ratfic */
+.theme-ratfic .point-value {
+    color: var(--accent-yellow);
+    font-family: 'Roboto Mono', monospace;
+}
+
+/* Header styles for Ratfic theme */
+.theme-ratfic .header {
+  background-color: var(--paper-color);
+  border-bottom: 1px solid var(--muted-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.theme-ratfic .user-name {
+  color: var(--ink-color);
+}
+.theme-ratfic .score-display {
+  color: var(--accent-yellow);
+}
+.theme-ratfic .options-button {
+  color: var(--accent-yellow);
+}
+.theme-ratfic .options-button:hover {
+  background-color: rgba(246, 224, 94, 0.1);
+  color: var(--accent-yellow);
+}
+.theme-ratfic .options-menu {
+  background-color: var(--paper-color);
+  border-color: var(--accent-yellow);
+}
+.theme-ratfic .menu-item {
+  color: var(--accent-yellow);
+  background-color: transparent;
+}
+.theme-ratfic .menu-item:hover {
+  background-color: rgba(246, 224, 94, 0.2);
+  color: #f7dc6f;
+}
+.theme-ratfic .menu-header {
+  color: var(--accent-yellow);
+  background-color: rgba(246, 224, 94, 0.05);
+}
+
+/* New Task Button */
+.theme-gondola .new-task-button {
+    background-color: var(--accent-red);
+    color: var(--paper-color);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700; /* Increased from 500 for bolder, less subtle text */
+    font-family: inherit;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.theme-gondola .new-task-button:hover {
+    background-color: #b0004c;
+}
+
+.theme-ratfic .new-task-button {
+    background-color: var(--accent-yellow);
+    color: var(--background-color);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.theme-ratfic .new-task-button:hover {
+    background-color: #f0c849;
+}
+
+/* Modal Styles */
+.theme-gondola .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.theme-gondola .modal {
+    background-color: var(--paper-color);
+    color: var(--ink-blue);
+    border: 2px solid var(--accent-red);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+}
+
+.theme-gondola .modal h2 {
+    color: var(--accent-red);
+    margin-bottom: 1rem;
+}
+
+.theme-gondola .field-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--ink-blue);
+}
+
+.theme-gondola .field-group input,
+.theme-gondola .field-group select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--muted-color);
+    border-radius: 4px;
+    background-color: #fff;
+    color: var(--ink-blue);
+    box-sizing: border-box;
+}
+
+.theme-gondola .advice {
+    font-size: 0.875rem;
+    color: var(--muted-color);
+    margin: 0.5rem 0 1.5rem 0;
+    line-height: 1.4;
+}
+
+.theme-gondola .modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.theme-gondola .cancel-button {
+    background-color: transparent;
+    color: var(--muted-color);
+    border: 1px solid var(--muted-color);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-gondola .cancel-button:hover {
+    background-color: rgba(119, 141, 169, 0.1);
+}
+
+.theme-gondola .submit-button {
+    background-color: var(--accent-red);
+    color: var(--paper-color);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.theme-gondola .submit-button:hover {
+    background-color: #b0004c;
+}
+
+.theme-ratfic .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.theme-ratfic .modal {
+    background-color: var(--paper-color);
+    color: var(--ink-color);
+    border: 1px solid var(--muted-color);
+    box-shadow: 0 0 25px rgba(246, 224, 94, 0.2);
+    border-radius: 0;
+}
+
+.theme-ratfic .modal h2 {
+    color: var(--accent-yellow);
+    margin-bottom: 1rem;
+}
+
+.theme-ratfic .field-group label {
+    color: var(--ink-color);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.theme-ratfic .field-group input,
+.theme-ratfic .field-group select {
+    background-color: #4a5568;
+    color: var(--ink-color);
+    border: 1px solid var(--muted-color);
+    border-radius: 4px;
+    padding: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.theme-ratfic .advice {
+    color: #a0aec0; /* Lightened grey for Ratfic */
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin: 0.5rem 0 1.5rem 0;
+}
+
+.theme-ratfic .modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.theme-ratfic .cancel-button {
+    background-color: transparent;
+    color: var(--muted-color);
+    border: 1px solid var(--muted-color);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-ratfic .cancel-button:hover {
+    background-color: rgba(113, 128, 150, 0.2);
+}
+
+.theme-ratfic .submit-button {
+    background-color: var(--accent-yellow);
+    color: var(--background-color);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.theme-ratfic .submit-button:hover {
+    background-color: #f0c849;
+}
+
+/* NEW: Global override for point pop animation color (uses theme vars) */
+.theme-gondola .point-value.boosting {
+    /* Already handled by --accent-pop-color in keyframes */
+}
+
+.theme-ratfic .point-value.boosting {
+    /* Already handled by --accent-pop-color in keyframes */
+}
+
+
+================================================================================
+--- File: ./src/components/NewTaskModal.svelte
+================================================================================
+
+<script>
+    import { addTodo } from '../stores/todoStore.js';
+    import { tick } from 'svelte';
+
+    export let showModal = false;
+
+    let taskText = '';
+    let pointValue = 25;
+    let textInput;
+
+    function close() {
+        showModal = false;
+        taskText = '';
+        pointValue = 25;
+    }
+
+    async function submit() {
+        if (taskText.trim()) {
+            const numericPointValue = parseInt(pointValue, 10) || 0;
+            addTodo(taskText.trim(), numericPointValue);
+            await tick();
+            close();
+        }
+    }
+
+    $: if (showModal && textInput) {
+        textInput.focus();
+    }
+</script>
+
+<svelte:window on:keydown={(e) => { if (showModal && e.key === 'Escape') close(); }} />
+
+{#if showModal}
+    <div class="modal-overlay" on:click={close}>
+        <div class="modal" on:click|stopPropagation>
+            <h2>New Task</h2>
+            <form on:submit|preventDefault={submit}>
+                <div class="form-row">
+                    <div class="field-group">
+                        <label for="task-text">Task:</label>
+                        <input id="task-text" type="text" bind:value={taskText} bind:this={textInput} required>
+                    </div>
+                    <div class="field-group">
+                        <label for="point-value">Value:</label>
+                        <select id="point-value" bind:value={pointValue}>
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                            <option value="25" selected>25</option>
+                            <option value="30">30</option>
+                            <option value="40">40</option>
+                            <option value="50">50</option>
+                            <option value="60">60</option>
+                            <option value="70">70</option>
+                            <option value="80">80</option>
+                            <option value="90">90</option>
+                            <option value="100">100</option>
+                            <option value="150">150</option>
+                            <option value="200">200</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="advice">
+                    Set the value according to how satisfied you'd feel about your day if you completed it, with 100 being the score at which you considered the day to have been satisfactory if you completed that task and nothing else. Thus, 50 would indicate that two such tasks would be needed for a satisfactory day.
+                </p>
+                <div class="modal-buttons">
+                    <button type="button" class="cancel-button" on:click={close}>Cancel</button>
+                    <button type="submit" class="submit-button">Add Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{/if}
+
+<style>
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+    }
+
+    .modal {
+        padding: 2rem;
+        max-width: 500px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal h2 {
+        margin-top: 0;
+        text-align: center;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .field-group {
+        flex: 1;
+    }
+
+    .field-group:last-child {
+        flex: none;
+        width: 80px; /* Shrunk to ~40% of previous 150px width (practical minimum for usability) */
+        margin-right: 10px; /* Insets right edge ~10px left of advice text's rightmost extent */
+    }
+
+    .field-group label {
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+        display: block;
+    }
+
+    .field-group input,
+    .field-group select {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.5rem;
+        border-radius: 4px;
+        font-size: 1rem;
+    }
+
+    .advice {
+        font-size: 0.875rem;
+        line-height: 1.4;
+        margin: 0.5rem 0 1.5rem 0;
+    }
+
+    .modal-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-top: 1rem;
+    }
+
+    button {
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: background-color 0.2s ease;
+    }
+</style>
+
+
+================================================================================
+--- File: ./src/components/TodoList.svelte
+================================================================================
+
+<!-- src/components/TodoList.svelte -->
+<script>
+    import { todos } from '../stores/todoStore.js';
+    import TodoItem from './TodoItem.svelte';
+
+    // The '$' prefix automatically subscribes this component to the store.
+    // When the store updates, this component will re-render.
+</script>
+
+<div class="items-container">
+    {#each $todos as todo (todo.id)}
+        <TodoItem {todo} />
+    {/each}
+</div>
+
+<style>
+    /* Ensure the list container respects parent width */
+    .items-container {
+        width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+    }
+</style>
+
+
+
+================================================================================
+--- File: ./src/components/Header.svelte
+================================================================================
+
+<!-- src/components/Header.svelte -->
+<script>
+    import { onMount } from 'svelte';
+    import { dailyScore as score } from '../stores/todoStore.js';  // If using dailyScore, swap to: import { dailyScore as score } from '../stores/todoStore.js';
+    import { currentUser, signOut as logOut } from '../lib/auth.js';  // FIXED: Alias signOut to logOut (matches your usage, avoids rename in auth.js)
+    
+    // NEW: Reactive check for admin-only force daily (email-based)
+    let canForceDaily = false;
+    $: canForceDaily = !!$currentUser?.email && $currentUser.email === 'mostlyconnect@gmail.com';
+    
+    export let activeThemeId = 'gondola';
+    
+    let isOptionsOpen = false;
+    let userFirstName = 'User'; // Fallback
+    let previousScore = 0;
+    let isAnimating = false;
+
+    // REACTIVE: Set first name from Firebase user (updates on auth change)
+    $: if ($currentUser) {
+        const fullName = $currentUser.displayName || $currentUser.email || '';
+        // Extract first name: Split displayName or email local part
+        userFirstName = fullName.split(' ')[0] || fullName.split('@')[0] || 'User';
+    } else {
+        userFirstName = 'User';
+    }
+
+    // Detect score changes and trigger animation
+    $: if ($score !== previousScore) {
+        isAnimating = true;
+        previousScore = $score;
+        setTimeout(() => { isAnimating = false; }, 300);
+    }
+    
+    // Toggle options menu
+    function toggleOptions() {
+        isOptionsOpen = !isOptionsOpen;
+    }
+    
+    // Close options menu when clicking outside
+    function closeOptions() {
+        isOptionsOpen = false;
+    }
+    
+    // Handle menu item actions
+    async function handleMenuAction(action) {
+        closeOptions();
+        
+        switch(action) {
+            case 'info':
+                alert('By Greg');
+                break;
+            // NEW: Admin-only force daily reset
+            case 'forceDaily':
+                // Dynamically import to avoid cycles
+                import('$lib/dailyBonus.js').then(({ forceDailyBonus }) => {
+                    forceDailyBonus();
+                }).catch(err => console.error('Force daily import error:', err));
+                break;
+            case 'gondola':
+                activeThemeId = 'gondola';
+                if (typeof document !== 'undefined') {
+                    document.body.className = `theme-${activeThemeId}`;
+                }
+                break;
+            case 'ratfic':
+                activeThemeId = 'ratfic';
+                if (typeof document !== 'undefined') {
+                    document.body.className = `theme-${activeThemeId}`;
+                }
+                break;
+            case 'signOut':
+                await logOut(); // Async sign-out (now aliases signOut from auth.js)
+                break;
+        }
+    }
+</script>
+
+<svelte:window on:click={closeOptions} />
+
+<header class="header">
+    <div class="header-content">
+        <!-- User First Name (left side) -->
+        <div class="user-name">{userFirstName}</div>
+        
+        <!-- Score Display (center) -->
+        <div class="score-display" class:animating={isAnimating}>{$score}</div>
+        
+        <!-- Options Menu (right side) -->
+        <div class="options-container">
+            <button 
+                class="options-button" 
+                class:open={isOptionsOpen}
+                on:click|stopPropagation={toggleOptions}
+                aria-expanded={isOptionsOpen}
+                aria-haspopup="menu"
+                aria-label="Options menu"
+            >
+                <!-- Hamburger via CSS (no text/arrow) -->
+            </button>
+            
+            {#if isOptionsOpen}
+                <div class="options-menu" role="menu" tabindex="-1" on:click|stopPropagation on:keydown={(e) => e.key === 'Escape' && closeOptions()}>
+                    <!-- Info Section -->
+                    <button class="menu-item" role="menuitem" on:click={() => handleMenuAction('info')} on:keydown={(e) => e.key === 'Enter' && handleMenuAction('info')}>Info</button>
+                    
+                    <!-- Themes Section Header -->
+                    <div class="menu-header">---Themes---</div>
+                    
+                    <!-- Theme Options -->
+                    <button class="menu-item" role="menuitem" on:click={() => handleMenuAction('gondola')} on:keydown={(e) => e.key === 'Enter' && handleMenuAction('gondola')}>Doge of Wall Street</button>
+                    <button class="menu-item" role="menuitem" on:click={() => handleMenuAction('ratfic')} on:keydown={(e) => e.key === 'Enter' && handleMenuAction('ratfic')}>Ratfic</button>
+
+                    <!-- NEW: Account Section Header -->
+                    <div class="menu-header">---Account---</div>
+                    
+                    <!-- NEW: Sign Out Option -->
+                    <button class="menu-item" role="menuitem" on:click={() => handleMenuAction('signOut')} on:keydown={(e) => e.key === 'Enter' && handleMenuAction('signOut')}>Sign Out</button>
+                    
+                    <!-- NEW: Admin-only Force Daily Reset (email conditional) -->
+                    {#if canForceDaily}
+                        <button class="menu-item" role="menuitem" on:click={() => handleMenuAction('forceDaily')} on:keydown={(e) => e.key === 'Enter' && handleMenuAction('forceDaily')}>💥 Force Daily Reset</button>
+                    {/if}
+                </div>
+            {/if}
+        </div>
+    </div>
+</header>
+
+<style>
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100vw;
+        height: 40px;
+        border-bottom: 1px solid var(--muted-color);
+        background-color: var(--paper-color);
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+        box-sizing: border-box;
+        z-index: 1000;
+    }
+    
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 0.5rem 0 0.5rem; /* Left padding only, right side handled by options-container */
+        box-sizing: border-box;
+    }
+    
+    .user-name {
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+    
+    .score-display {
+        font-weight: 700;
+        font-size: 1.2rem;
+        font-family: 'Roboto Mono', monospace;
+        transition: transform 0.3s ease;
+    }
+
+    .score-display.animating {
+        animation: scorePop 0.3s ease;
+    }
+
+    @keyframes scorePop {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.2);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+    
+    .options-container {
+        position: relative;
+        margin-right: 2px; /* 2px padding from right edge */
+    }
+    
+    .options-button {
+        position: relative;
+        width: 24px; /* Fixed width for icon */
+        height: 24px; /* Fixed height for icon */
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        transition: transform 0.2s ease; /* For subtle hover only */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* CHANGED: Vertical centering - base line positioned for top of group, shadows spaced evenly */
+    .options-button::before {
+        content: '';
+        position: absolute;
+        top: calc(50% - 6px); /* Positions base (top) line's center at ~25% of button (6px from top) */
+        left: 50%;
+        transform: translateX(-50%); /* Horizontal center only (no Y offset needed now) */
+        width: 20px;
+        height: 2px;
+        background-color: currentColor; /* Inherits theme color (overridden below for Gondola) */
+        border-radius: 1px;
+        box-shadow: 
+            0 4px 0 currentColor,  /* Middle line: 4px down (center at 12px / 50%) */
+            0 8px 0 currentColor;  /* Bottom line: 8px down (center at 18px / 75%) */
+    }
+
+    .options-button:hover {
+        transform: scale(1.1); /* Subtle hover feedback (no rotation) */
+    }
+
+    /* REMOVED: .options-button.open rotation entirely */
+    
+    /* REMOVED: .dropdown-arrow styles (no longer needed) */
+    
+    .options-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 0.5rem;
+        background-color: var(--paper-color);
+        border: 1px solid var(--muted-color);
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        min-width: 200px;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .menu-header {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        color: var(--muted-color);
+        font-weight: 400;
+        text-align: center;
+        cursor: default;
+        user-select: none;
+        background-color: var(--paper-color);
+    }
+    
+    .menu-item {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        border-bottom: 1px solid transparent;
+        text-align: center;
+        background-color: transparent;
+        border: none;
+        font-family: inherit;
+        font-size: 0.9rem;
+        outline: none; /* Removes the default rounded blue focus outline */
+    }
+    
+    .menu-item:last-child {
+        border-bottom: none;
+    }
+    
+    .menu-item:hover {
+        background-color: rgba(var(--ink-blue), 0.1);
+    }
+    
+    .menu-item:first-child {
+        border-radius: 6px 6px 0 0;
+    }
+    
+    .menu-item:last-child {
+        border-radius: 0 0 6px 6px;
+    }
+</style>
+
+
+================================================================================
+--- File: ./src/components/ThemeSwitcher.svelte
+================================================================================
+
+<!-- src/components/ThemeSwitcher.svelte -->
+<script>
+    export let themes;
+    export let activeThemeId;
+</script>
+
+<div class="theme-switcher-container">
+    <label for="theme-select">Theme:</label>
+    <select id="theme-select" bind:value={activeThemeId}>
+        {#each themes as theme}
+            <option value={theme.id}>{theme.name}</option>
+        {/each}
+    </select>
+</div>
+
+<style>
+    .theme-switcher-container {
+      padding: 3px 0 0 0;
+    }
+    .theme-switcher-container label {
+        margin-right: 1rem;
+        font-size: 0.9rem;
+        color: #888;
+    }
+    .theme-switcher-container select {
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.9rem;
+    }
+</style>
+
+
+================================================================================
+--- File: ./src/components/TodoItem.svelte
+================================================================================
+
+<script>
+    import { doc, updateDoc, deleteDoc } from 'firebase/firestore';
+    import { serverTimestamp } from 'firebase/firestore';
+    import { db } from '$lib/firebase.js';  // FIXED: $lib alias (resolves src/lib/firebase.js)
+    import { currentUser } from '$lib/auth.js';  // FIXED: $lib
+    import { getLocalDateString } from '$lib/dailyBonus.js';  // FIXED: $lib
+    import { userScores, todos } from '../stores/todoStore.js';  // Unchanged (stores/ is sibling)
+    import { get } from 'svelte/store';
+
+    // Fallback warn if db missing (rare now)
+    if (typeof db === 'undefined') {
+        console.warn('❌ TodoItem: db not loaded—check src/lib/firebase.js');
+    }
+
+    export let todo;
+
+    // NEW: Track previous point value for animation detection
+    let previousPointValue = todo.point_value;
+    let isBoosting = false;
+
+    // NEW: Reactive to detect point_value increases (e.g., daily bonus) and trigger pop
+    $: if (todo.point_value !== previousPointValue) {
+        if (todo.point_value > previousPointValue) {
+            isBoosting = true;
+            setTimeout(() => { isBoosting = false; }, 300);
+        }
+        previousPointValue = todo.point_value;
+    }
+
+    async function toggleTodo() {
+        const user = get(currentUser);
+        if (!user || !db) {
+            console.warn('Toggle: No user or db');
+            return;
+        }
+
+        const todoRef = doc(db, `users/${user.uid}/todos`, todo.id);
+        const isNowCompleted = !todo.completed;
+        try {
+            await updateDoc(todoRef, {
+                completed: isNowCompleted,
+                completedDate: isNowCompleted ? getLocalDateString() : null,
+                updatedAt: serverTimestamp()
+            });
+
+            if (isNowCompleted) {
+                const currentScores = get(userScores);
+                const pointValue = parseInt(todo.point_value || '0', 10);
+                await updateDoc(doc(db, 'users', user.uid), {
+                    dailyEarned: (currentScores.dailyEarned || 0) + pointValue,
+                    totalScore: (currentScores.totalScore || 0) + pointValue
+                });
+                console.log(`✅ Completed "${todo.text}" (+${pointValue} to daily/total)`);
+            } else {
+                // NEW: Subtract on uncompletion (was complete → incomplete)
+                const currentScores = get(userScores);
+                const pointValue = parseInt(todo.point_value || '0', 10);
+                const newDaily = Math.max(0, (currentScores.dailyEarned || 0) - pointValue);  // No negatives
+                const newTotal = Math.max(0, (currentScores.totalScore || 0) - pointValue);
+                await updateDoc(doc(db, 'users', user.uid), {
+                    dailyEarned: newDaily,
+                    totalScore: newTotal
+                });
+                console.log(`🔄 Uncompleted "${todo.text}" (-${pointValue} from daily/total)`);
+            }
+        } catch (err) {
+            console.error('❌ Toggle error:', err);
+        }
+    }
+
+    async function deleteTodo(id) {
+        const user = get(currentUser);
+        if (!user || !db) {
+            console.warn('Delete: No user or db');
+            return;
+        }
+        try {
+            await deleteDoc(doc(db, `users/${user.uid}/todos`, id));
+            todos.update(t => t.filter(task => task.id !== id));
+            console.log(`🗑️ Deleted task ${id}`);
+        } catch (err) {
+            console.error('❌ Delete error:', err);
+        }
+    }
+</script>
+
+<div class="todo-item" on:click={toggleTodo}>
+    <!-- UPDATED: Add boosting class for animation -->
+    <span class="point-value" class:boosting={isBoosting}>
+        {todo.point_value}
+        <!-- REMOVED: Carryover text display -->
+    </span>
+    <input type="checkbox" id="todo-{todo.id}" checked={todo.completed}>
+    <label for="todo-{todo.id}" class:completed={todo.completed}>
+        {todo.text}
+    </label>
+    <button class="delete-button" on:click|stopPropagation={() => deleteTodo(todo.id)} title="Delete task">×</button>
+</div>
+
+<!-- Your existing styles (unchanged) + NEW animation styles -->
+<style>
+    .todo-item {
+        display: flex;
+        position: relative;
+        align-items: center;
+        padding: 0.85rem 2rem 0.85rem 0.25rem;
+        cursor: pointer;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .todo-item:last-child { 
+        border-bottom: none; 
+    }
+
+    .point-value {
+        font-size: 0.8em;
+        font-weight: bold;
+        min-width: 2rem;
+        text-align: right;
+        margin-right: 0.5rem;
+        user-select: none;
+        flex-shrink: 0;
+        transition: transform 0.3s ease, color 0.3s ease; /* Smooth base transition */
+    }
+    .point-value small {
+        font-size: 0.7em;
+        opacity: 0.7;
+    }
+
+    /* NEW: Boosting animation (pops on +5 daily bonus) */
+    .point-value.boosting {
+        animation: pointPop 0.3s ease;
+    }
+
+    @keyframes pointPop {
+        0% {
+            transform: scale(1);
+            color: inherit; /* Starts with normal theme color */
+        }
+        50% {
+            transform: scale(1.3);
+            /* Use theme accent for flash (injected via global CSS below) */
+            color: var(--accent-pop-color, gold); /* Fallback to gold if no var */
+        }
+        100% {
+            transform: scale(1);
+            color: inherit;
+        }
+    }
+    
+    input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        height: 18px;
+        width: 18px;
+        min-width: 18px;
+        background-color: transparent;
+        border-radius: 2px;
+        margin-right: 1.25rem;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+    input[type="checkbox"]:checked::after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 6px;
+        width: 4px;
+        height: 9px;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+    
+    label {
+        flex: 1;
+        min-width: 0;
+        font-size: 1.1rem;
+        line-height: 1.5;
+        transition: all 0.3s ease;
+        user-select: none;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+    }
+    label.completed {
+        text-decoration: line-through;
+    }
+
+    .delete-button {
+        position: absolute;
+        right: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--muted-color, #666);
+        font-size: 1.2em;
+        cursor: pointer;
+        padding: 0;
+        opacity: 0.5;
+        transition: opacity 0.2s ease;
+        line-height: 1;
+        display: none;
+        flex-shrink: 0;
+    }
+
+    .todo-item:hover .delete-button {
+        display: block;
+    }
+
+    .delete-button:hover {
+        opacity: 1;
+    }
+</style>
+
+
+================================================================================
+--- File: ./src/lib/dailyBonus.js
+================================================================================
+
+// src/lib/dailyBonus.js
+import { writable, get } from 'svelte/store';
+import { doc, getDoc, setDoc, serverTimestamp, collection, addDoc, deleteDoc, updateDoc } from 'firebase/firestore';
+import { db } from './firebase.js';
+import { currentUser } from './auth.js'; // currentUser from auth only
+import { getDocs } from 'firebase/firestore'; 
+      
+      
+// DEV MODE: true=logs + menu force; false=prod clean (or import.meta.env.DEV)
+export const DEV_MODE = true; // Export for Header import
+
+export const dailyBonus = writable(0); // Carryover potential (5 * uncompleted count, for UI motivation)
+
+// Track last calc time (throttle)
+let lastCalcTime = 0;
+const CALC_THROTTLE_MS = 60000; // 1 min between checks
+
+// Get local YYYY-MM-DD (handles TZ/DST via browser)
+export function getLocalDateString(date = new Date()) {
+  return date.toLocaleDateString('en-CA'); // YYYY-MM-DD, local timezone
+}
+
+// Calculate and apply daily reset + escalating carryover boost (local dates, one per gap)
+export async function calculateAndApplyBonus(user, trigger = 'unknown') {
+  const now = Date.now();
+  if (now - lastCalcTime < CALC_THROTTLE_MS) {
+    if (DEV_MODE) console.log(`⏳ Throttled ${trigger} check (too soon)`);
+    return;
+  }
+  lastCalcTime = now;
+
+  try {
+    const userRef = doc(db, 'users', user.uid);
+    const userSnap = await getDoc(userRef);
+    if (!userSnap.exists()) return;
+    const userData = userSnap.data();
+
+    const today = getLocalDateString();
+    const lastProcessed = userData.lastProcessedDate || null;
+
+    if (DEV_MODE) {
+      console.log(`🗓️ [${trigger}] Local Today="${today}" | Last="${lastProcessed || 'none'}"`);
+    }
+
+    if (lastProcessed === null || today !== lastProcessed) {
+      if (DEV_MODE) console.log(`🌅 [${trigger}] New day—resetting daily score, archiving completes, boosting carryovers...`);
+      
+      // Step 1: Get current todos (assume loaded via todoStore listener)
+      // Note: We query todos here for archive/boost (sync with store)
+      const todosCollection = collection(db, `users/${user.uid}/todos`);
+      const todosSnap = await getDocs(todosCollection);
+      const currentTodos = todosSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const completed = currentTodos.filter(todo => todo.completed);
+      const uncompleted = currentTodos.filter(todo => !todo.completed);
+      const archivedCount = completed.length;
+      // REMOVED: No need to sum yesterdayDailyEarned—points already added to total on completion!
+
+      if (DEV_MODE) {
+        console.log(`📝 [${trigger}] Completed to archive (${archivedCount}):`, completed.map(t => ({ id: t.id, text: t.text.slice(0, 20) + '...' })));
+        console.log(`📝 [${trigger}] Uncompleted carryovers (${uncompleted.length}):`, uncompleted.map(t => ({ id: t.id, text: t.text.slice(0, 20) + '...', currentValue: t.point_value })));
+      }
+
+      // Step 2: Archive completed (move to /completed, delete from /todos, sum yesterday's earned)
+      const completedCollection = collection(db, `users/${user.uid}/completed`);
+      for (const todo of completed) {
+        await addDoc(completedCollection, {
+          ...todo,
+          archivedDate: today,
+          earnedPoints: todo.point_value, // What was earned when completed
+          timestamp: new Date().toISOString()
+        });
+        await deleteDoc(doc(db, `users/${user.uid}/todos`, todo.id));
+        // REMOVED: No need to sum yesterdayDailyEarned—points already added to total on completion!
+      }
+
+      // Step 3: Boost uncompleted (escalate +5 each, compound over days)
+      let carryoverBoostTotal = 0;
+      for (const todo of uncompleted) {
+        const currentValue = parseInt(todo.point_value || '0', 10);
+        const newValue = currentValue + 5;
+        const boostThisDay = 5;
+        await updateDoc(doc(db, `users/${user.uid}/todos`, todo.id), {
+          point_value: newValue,
+          carryoverBonus: (todo.carryoverBonus || 0) + boostThisDay, // Cumulative boost tracking
+          updatedAt: serverTimestamp()
+        });
+        carryoverBoostTotal += boostThisDay;
+        // NEW: Log for visual confirmation (UI will pop via TodoItem animation)
+        if (DEV_MODE) console.log(`🎉 [${trigger}] Boosted task "${todo.text.slice(0, 20)}..." from ${currentValue} → ${newValue} (+5 carryover)`);
+      }
+
+      // Step 4: Update user doc (NO double-add to total; just reset daily)
+      const totalScore = parseInt(userData.totalScore || '0', 10);  // Keep existing total (already includes dailies)
+      const newHistoryEntry = {
+        date: today,
+        archivedCount,
+        yesterdayDailyEarned: 0,  // Or compute from history if needed for logging
+        carryoverCount: uncompleted.length,
+        carryoverBoostThisDay: carryoverBoostTotal,
+        totalScore,
+        dailyScoreResetTo: 0,
+        trigger,
+        timestamp: new Date().toISOString()
+      };
+
+      await setDoc(userRef, {
+        totalScore,
+        dailyEarned: 0, // Reset daily to 0
+        pointHistory: [...(userData.pointHistory || []), newHistoryEntry],
+        lastProcessedDate: today,
+        lastSignInTime: serverTimestamp()
+      }, { merge: true });
+
+      // Update store for UI (potential boost motivation)
+      dailyBonus.set(carryoverBoostTotal); // e.g., 10 for 2 carryovers
+
+      if (DEV_MODE) {
+        console.table({
+          trigger,
+          today,
+          lastProcessed,
+          archivedCount,
+          yesterdayDailyEarned: 0,
+          carryoverCount: uncompleted.length,
+          carryoverBoostThisDay: carryoverBoostTotal,
+          totalScore,
+          dailyScoreResetTo: 0
+        });
+        console.log(`🎁 [${trigger}] Day reset: Archived ${archivedCount} tasks (yesterday earned +0 to total). ${uncompleted.length} carryovers escalated +5 each (total boost ${carryoverBoostTotal}, potential reward ↑). Daily score reset to 0—fresh start! (Watch point values pop in UI)`);
+      }
+
+      // Trigger todoStore re-load (todos changed via deletes/updates)
+      // Assume todoStore has a refresh function; or window.dispatchEvent(new CustomEvent('todos-changed'))
+
+    } else {
+      dailyBonus.set(0); // No boost on same day
+      if (DEV_MODE) console.log(`📅 [${trigger}] Same day—no reset/boost.`);
+    }
+  } catch (error) {
+    console.error(`❌ [${trigger}] Daily reset error:`, error);
+    dailyBonus.set(0);
+  }
+}
+
+// Force daily reset/boost (dev/admin: local yesterday + re-calc)
+export async function forceDailyBonus() {
+  const user = get(currentUser);
+  if (!user || user.email !== 'mostlyconnect@gmail.com') {
+    console.warn('💥 Force daily only for admin user (mostlyconnect@gmail.com)');
+    return;
+  }
+  console.log('💥 Admin: Forcing new day reset (local sim via menu)...');
+  
+  const now = new Date();
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yesterdayStr = getLocalDateString(yesterday);
+  
+  const userRef = doc(db, 'users', user.uid);
+  await setDoc(userRef, { lastProcessedDate: yesterdayStr }, { merge: true });
+  
+  // Bypass throttle for dev force
+  lastCalcTime = 0;
+  await calculateAndApplyBonus(user, 'force-admin-menu');
+  
+  console.log('💥 Admin: Forced reset—check logs/table for results (score=0, carryovers boosted, completes archived). Point values should pop visually!');
+}
+
+// Init listeners (focus for midnight, dev menu ready)
+export function initDailyBonusListeners() {
+  if (typeof window === 'undefined') return;
+  
+  window.addEventListener('focus', () => {
+    if (get(currentUser)) {
+      calculateAndApplyBonus(get(currentUser), 'focus');
+    }
+  });
+  
+  if (DEV_MODE) {
+    console.log('💥 Dev: Focus checks enabled. Use menu for force daily reset/boost.');
+  }
+}
+
+
+================================================================================
+--- File: ./src/lib/auth.js
+================================================================================
+
+// src/lib/auth.js
+import { auth, googleProvider } from './firebase.js';
+import { 
+  signInWithPopup, 
+  signOut as signOutFirebase,  // FIXED: Rename imported Firebase signOut to avoid conflict
+  onAuthStateChanged 
+} from 'firebase/auth';
+import { writable } from 'svelte/store';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { db } from './firebase.js';
+import { calculateAndApplyBonus, getLocalDateString } from './dailyBonus.js';
+
+// Reactive stores
+export const currentUser = writable(null);
+export const loading = writable(true);
+
+onAuthStateChanged(auth, async (user) => {
+  console.log('Auth state changed:', user ? `${user.displayName} (${user.email})` : 'No user');
+  currentUser.set(user);
+  loading.set(false);
+
+  if (user) {
+    await calculateAndApplyBonus(user, 'auth-change');
+  }
+});
+
+// signInWithGoogle (init with local date)
+export const signInWithGoogle = async () => {
+  console.log('🔑 signInWithGoogle called');
+
+  try {
+    const result = await signInWithPopup(auth, googleProvider);
+    console.log('✅ signInWithPopup succeeded', result.user?.email);
+
+    if (result.user) {
+      const userRef = doc(db, 'users', result.user.uid);
+      const existing = await getDoc(userRef);
+      await setDoc(userRef, {
+        displayName: result.user.displayName,
+        email: result.user.email,
+        themeId: 'gondola',
+        pointHistory: existing.data()?.pointHistory || [],
+        lastProcessedDate: getLocalDateString(), // Local today
+        totalScore: 0,
+        creationTime: result.user.metadata.creationTime,
+        lastSignInTime: result.user.metadata.lastSignInTime
+      }, { merge: true });
+    }
+    
+    return { user: result.user, error: null };
+  } catch (error) {
+    console.error('❌ signInWithPopup failed:', error.code, error.message);
+    return { user: null, error: error.message };
+  }
+};
+
+// FIXED: Export wrapper (calls renamed import—no conflict)
+export const signOut = async () => {
+  try {
+    await signOutFirebase(auth);  // FIXED: Use renamed import
+    console.log('👋 Signed out');
+  } catch (error) {
+    console.error('Sign out error:', error);
+  }
+};
+
+
+================================================================================
+--- File: ./src/lib/firebase.js
+================================================================================
+
+// src/lib/firebase.js
+
+import { initializeApp } from 'firebase/app';
+import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCb5wdmeRDjzd6KKGIiuf448mCE9l-kBqs",
+  authDomain: "points-7dfc0.firebaseapp.com",
+  projectId: "points-7dfc0",
+  storageBucket: "points-7dfc0.firebasestorage.app",
+  messagingSenderId: "538243858181",
+  appId: "1:538243858181:web:a012ed66111337eb50016c",
+  measurementId: "G-KVTLM15RQ1"
+};
+
+export const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+
+// Google provider instance
+export const googleProvider = new GoogleAuthProvider();
+
+// Optional: Request specific scopes if needed (default is fine)
+googleProvider.addScope('email');
+googleProvider.addScope('profile');
+
+
+

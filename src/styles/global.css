@@ -1,0 +1,18 @@
+/* src/styles/global.css */
+
+/* --- Foundational Body Styles --- */
+/* These rules apply to the entire page, regardless of the theme. */
+body {
+  margin: 0; /* Removes the default browser margin for consistent layout. */
+  transition: background-color 0.5s ease, color 0.5s ease; /* Smooths the theme change. */
+}
+
+/* --- Svelte/Vite Template Override --- */
+/* This is the critical fix from earlier that prevents the default project
+   template from centering our entire application. */
+#app {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
